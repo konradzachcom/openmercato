@@ -12,7 +12,9 @@ const contentSecurityPolicy = [
   "font-src 'self' data: https:",
   "form-action 'self'",
   "frame-ancestors 'self'",
-  "frame-src 'self' https://js.stripe.com https://hooks.stripe.com",
+  // Document previews use authenticated same-origin bytes exposed through local Blob URLs.
+  // Keep blob: global because public TemplatesList extensions may render on any backend route.
+  "frame-src 'self' blob: https://js.stripe.com https://hooks.stripe.com",
   "img-src 'self' data: blob: https:",
   "object-src 'none'",
   "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com",
