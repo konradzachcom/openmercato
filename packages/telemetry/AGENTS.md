@@ -40,7 +40,14 @@ off by default. Spec:
 - Never store provider, shared-logger extension, or runtime bridge state only in
   a module local; cross-bundle state uses `globalThis` symbol registries.
 - Never replace provider-owned span delegation with a finished-span sink.
-- Never import this package from a client component.
+- Never import this package from a client component, except the dedicated
+  `@open-mercato/telemetry/browser` entry — the only client-safe surface. The
+  browser entry must never import the server facade (`node:async_hooks`) and
+  must keep the OTel web SDK behind a dynamic `import()` gated on a non-null
+  server-resolved config.
+- Never expose the OTLP collector endpoint or its credential to the browser;
+  browser spans go through the same-origin `telemetry` module proxy, which adds
+  `OTEL_EXPORTER_OTLP_HEADERS` server-side.
 
 ## Architecture
 
@@ -61,6 +68,11 @@ host/queue shared runtime bridge ── absent while off
   registration.
 - `src/nextjs-config.ts`: build-time constants only; no runtime imports.
 - `src/nextjs.ts`: enabled runtime helper.
+- `src/browser/*`: client-safe browser RUM entry (`config.ts` resolves env
+  server-side; `BrowserTelemetry.tsx` boots the web SDK). Off unless
+  `TELEMETRY_BROWSER_ENABLED` is set alongside an active backend.
+- `src/modules/telemetry/*`: the `telemetry` module — the authenticated,
+  rate-limited same-origin OTLP proxy (`POST /api/telemetry/browser-traces`).
 
 ## Validation
 
