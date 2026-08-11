@@ -64,6 +64,15 @@ const ENV_BLOCK = `
 # separate envs via the deployment.environment resource attribute.
 # OTEL_SERVICE_NAME=open-mercato
 # OTEL_RESOURCE_ATTRIBUTES=deployment.environment=local
+#
+# Browser RUM (client-side telemetry): document-load, fetch, and user-interaction
+# spans exported from the backoffice through a same-origin proxy
+# (/api/telemetry/browser-traces) that adds the collector credential server-side.
+# Off by default; requires an active TELEMETRY_BACKEND + OTLP endpoint above.
+# Read at request time (not NEXT_PUBLIC_*), so toggling needs no rebuild.
+# TELEMETRY_BROWSER_ENABLED=false
+# TELEMETRY_BROWSER_SAMPLING_RATIO=1.0  # 0.0-1.0 (default 1.0)
+# TELEMETRY_BROWSER_SERVICE_NAME=       # default: <OTEL_SERVICE_NAME>-browser
 `
 
 const INSTRUMENTATION_TS = `import { isTelemetryBackendEnabled } from '@open-mercato/shared/lib/telemetry/runtime'
