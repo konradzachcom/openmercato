@@ -48,6 +48,7 @@
         "om-fix-specs",
         "om-migrate-mikro-orm",
         "om-create-ai-agent",
+        "om-create-web-research-adapter",
         "om-help",
         "om-refresh-standalone-harness",
         "om-judge-agent-session",

@@ -46,6 +46,11 @@ test('parseAgentsValue: all cannot combine with a tool', () => {
   assert.throws(() => parseAgentsValue('all,codex'), /cannot be combined with individual agents/)
 })
 
+test('parseAgentsValue: github-copilot is a recognised tool id', () => {
+  assert.ok(AGENT_TOOL_IDS.includes('github-copilot'))
+  assert.deepEqual(parseAgentsValue('github-copilot'), { skip: false, tools: ['github-copilot'] })
+})
+
 async function withTty(stdin: boolean, stdout: boolean, run: () => Promise<void>): Promise<void> {
   const stdinDescriptor = Object.getOwnPropertyDescriptor(process.stdin, 'isTTY')
   const stdoutDescriptor = Object.getOwnPropertyDescriptor(process.stdout, 'isTTY')
