@@ -114,15 +114,16 @@ describe('module-facts BC resolve guard (T2)', () => {
     // wms, staff, integrations and checkout were therefore invisible to every fact
     // consumer — `integrations` published no contributions at all. Reading them costs
     // ~28KB, which is the fix working, not drift.
-    // The additive EUDR module contributes its real routes, ACL, events,
-    // entities, and extension surfaces without changing the extraction shape.
-    expect(Buffer.byteLength(completeJson)).toBeLessThan(3_750_000)
+    // The additive EUDR and Documents modules contribute their real routes, ACL,
+    // events, entities, and extension surfaces without changing the extraction
+    // shape. The combined payload measures ~3.78MB; keep bounded headroom only.
+    expect(Buffer.byteLength(completeJson)).toBeLessThan(3_850_000)
     expect(Buffer.byteLength(completeJson) - Buffer.byteLength(legacyJson)).toBeLessThan(1_800_000)
-    // Markdown cap raised with the source-link contract: entities, events, ACL
-    // features, DI tokens, search entities, notifications, UMES hosts and UMES
-    // contributions all render a resolved Source cell, and contribution
-    // resolutions render as their own source-linked section.
-    expect(markdownBytes).toBeLessThan(1_650_000)
+    // Markdown cap raised with the source-link contract and Documents surfaces:
+    // entities, events, ACL features, DI tokens, search entities, notifications,
+    // UMES hosts and contributions all render resolved Source cells. The merged
+    // payload measures ~1.65MB; keep bounded headroom only.
+    expect(markdownBytes).toBeLessThan(1_700_000)
   })
 
   it('links every generated fact to an exact resolvable file, never a directory', () => {
